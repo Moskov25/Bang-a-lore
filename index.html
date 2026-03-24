@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Himanshu Sinha — Salesforce Administrator</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0f0f0f;
+    --ink2: #3a3a3a;
+    --ink3: #7a7a7a;
+    --paper: #f9f7f4;
+    --accent: #0a5c44;
+    --accent2: #e8f5f0;
+    --gold: #c9a84c;
+    --border: #e2ddd8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 48px;
+    background: rgba(249,247,244,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700; color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: var(--ink3);
+    text-decoration: none; letter-spacing: 0.04em;
+    text-transform: uppercase; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: var(--accent2);
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 640px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    background: var(--accent2); border: 1px solid var(--accent);
+    padding: 6px 14px; border-radius: 100px; margin-bottom: 28px;
+    opacity: 0; animation: fadeUp .6s .1s forwards;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 80px);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -2px; color: var(--ink);
+    opacity: 0; animation: fadeUp .7s .2s forwards;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-title {
+    font-size: 18px; font-weight: 300; color: var(--ink2);
+    margin: 20px 0 32px; line-height: 1.6;
+    opacity: 0; animation: fadeUp .7s .35s forwards;
+  }
+  .hero-title strong { font-weight: 500; color: var(--ink); }
+  .hero-cta {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .7s .5s forwards;
+  }
+  .btn-primary {
+    padding: 14px 28px; background: var(--accent); color: #fff;
+    border: none; border-radius: 4px; font-size: 14px; font-weight: 500;
+    cursor: pointer; text-decoration: none; transition: transform .2s, box-shadow .2s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,92,68,0.25); }
+  .btn-secondary {
+    padding: 14px 28px; background: transparent; color: var(--ink);
+    border: 1px solid var(--border); border-radius: 4px; font-size: 14px;
+    font-weight: 500; cursor: pointer; text-decoration: none; transition: border-color .2s, background .2s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); background: rgba(0,0,0,0.03); }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 56px;
+    padding-top: 40px; border-top: 1px solid var(--border);
+    opacity: 0; animation: fadeUp .7s .65s forwards;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--ink); line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--ink3); margin-top: 4px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* SECTION BASE */
+  section { padding: 100px 48px; }
+  .section-header { margin-bottom: 56px; }
+  .section-tag {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px); font-weight: 700;
+    letter-spacing: -1px; color: var(--ink); line-height: 1.1;
+  }
+
+  /* ABOUT */
+  .about { background: #fff; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .about-text { font-size: 16px; line-height: 1.8; color: var(--ink2); }
+  .about-text p { margin-bottom: 16px; }
+  .about-text strong { color: var(--ink); font-weight: 500; }
+  .about-highlights { display: flex; flex-direction: column; gap: 16px; }
+  .highlight-card {
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 20px 24px; background: var(--paper);
+    border-left: 3px solid var(--accent);
+  }
+  .highlight-card h4 { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .highlight-card p { font-size: 13px; color: var(--ink3); line-height: 1.5; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .skill-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; padding: 28px 24px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .skill-icon {
+    width: 44px; height: 44px; background: var(--accent2);
+    border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; margin-bottom: 16px; font-size: 20px;
+  }
+  .skill-card h3 { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+  .skill-card p { font-size: 13px; color: var(--ink3); line-height: 1.6; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .skill-tag {
+    font-size: 11px; background: var(--accent2); color: var(--accent);
+    border-radius: 100px; padding: 3px 10px; font-weight: 500;
+  }
+
+  /* EXPERIENCE */
+  .experience { background: #fff; }
+  .exp-timeline { position: relative; padding-left: 32px; }
+  .exp-timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .exp-item { position: relative; margin-bottom: 48px; }
+  .exp-item::before {
+    content: ''; position: absolute; left: -37px; top: 8px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--paper);
+    box-shadow: 0 0 0 3px var(--accent2);
+  }
+  .exp-item:first-child::before { background: var(--gold); box-shadow: 0 0 0 3px #fdf3d8; }
+  .exp-period {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink3); margin-bottom: 8px;
+  }
+  .exp-role { font-size: 18px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .exp-company { font-size: 14px; color: var(--accent); font-weight: 500; margin-bottom: 12px; }
+  .exp-desc { font-size: 14px; color: var(--ink2); line-height: 1.7; }
+  .exp-desc li { margin-bottom: 6px; list-style: none; padding-left: 16px; position: relative; }
+  .exp-desc li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 12px; top: 1px; }
+  .current-badge {
+    display: inline-block; font-size: 10px; font-weight: 500;
+    background: var(--gold); color: #fff; border-radius: 100px;
+    padding: 2px 8px; margin-left: 8px; letter-spacing: 0.06em;
+    text-transform: uppercase; vertical-align: middle;
+  }
+
+  /* CERT */
+  .cert-card {
+    background: var(--accent); color: #fff;
+    border-radius: 12px; padding: 48px;
+    display: flex; align-items: center; gap: 48px;
+  }
+  .cert-icon { font-size: 64px; flex-shrink: 0; }
+  .cert-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700; margin-bottom: 12px;
+  }
+  .cert-content p { font-size: 15px; opacity: 0.85; line-height: 1.7; margin-bottom: 20px; }
+  .cert-progress-wrap { background: rgba(255,255,255,0.2); border-radius: 100px; height: 6px; margin-bottom: 8px; }
+  .cert-progress-bar { height: 6px; background: var(--gold); border-radius: 100px; width: 25%; }
+  .cert-progress-label { font-size: 12px; opacity: 0.8; }
+
+  /* CONTACT */
+  .contact { background: var(--ink); color: #fff; text-align: center; }
+  .contact .section-tag { color: var(--gold); }
+  .contact .section-title { color: #fff; }
+  .contact-sub { font-size: 16px; color: rgba(255,255,255,0.6); margin: 16px 0 40px; line-height: 1.7; }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 14px 24px; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px; color: #fff; text-decoration: none;
+    font-size: 14px; font-weight: 500; transition: background .2s, border-color .2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4); }
+
+  /* FOOTER */
+  footer {
+    background: #0a0a0a; color: rgba(255,255,255,0.4);
+    text-align: center; padding: 24px; font-size: 12px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .7s, transform .7s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-bg { width: 100%; clip-path: none; opacity: 0.3; }
+    section { padding: 60px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .cert-card { flex-direction: column; gap: 24px; padding: 32px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Himanshu Sinha</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for Bangalore — General Shift Roles</div>
+    <h1 class="hero-name">Himanshu<br><span>Sinha</span></h1>
+    <p class="hero-title">
+      <strong>Salesforce Administrator</strong> at HCLTech &middot;<br>
+      CRM Operations &middot; IAM &middot; Enterprise IT &middot; ADM-201 In Progress
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Hire Me in Bangalore</a>
+      <a href="#experience" class="btn-secondary">View Experience</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">2.8</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">Companies</div>
+      </div>
+      <div>
+        <div class="stat-num">ADM</div>
+        <div class="stat-label">201 In Progress</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-header reveal">
+    <div class="section-tag">About Me</div>
+    <h2 class="section-title">IT Professional turned<br>Salesforce Specialist</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I am a <strong>Senior IT Analyst and Salesforce Administrator</strong> at HCLTech with over 2+ years of hands-on experience across enterprise IT operations and CRM platforms.</p>
+      <p>I work inside <strong>Salesforce every single day</strong> — managing user access, IAM configurations, audit logging, and CRM workflows for enterprise clients. This gives me real-world Salesforce experience that most certified candidates simply do not have.</p>
+      <p>I am currently pursuing the <strong>Salesforce ADM-201 certification</strong> to formalize this experience and transition into a dedicated Salesforce Admin role in Bangalore — where I can finally combine my technical background with proper recognition and work-life balance for my family.</p>
+    </div>
+    <div class="about-highlights reveal">
+      <div class="highlight-card">
+        <h4>Real Salesforce Experience</h4>
+        <p>8+ months administering Salesforce at HCLTech — not just theory, actual daily production work.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>Enterprise IT Background</h4>
+        <p>Almost 2 years at Owens & Minor managing Active Directory, VPN, and Tier 1/2 support.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>Development Foundation</h4>
+        <p>Early career in PHP and Java — gives me the ability to understand developer needs and speak their language.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>Relocating to Bangalore</h4>
+        <p>Actively seeking general shift Salesforce Admin roles. Available immediately.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--paper);">
+  <div class="section-header reveal">
+    <div class="section-tag">Skills & Tools</div>
+    <h2 class="section-title">What I work with</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">☁️</div>
+      <h3>Salesforce Administration</h3>
+      <p>User management, profiles, roles, permission sets, page layouts, record types, validation rules.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">CRM</span>
+        <span class="skill-tag">Objects</span>
+        <span class="skill-tag">Flows</span>
+        <span class="skill-tag">Reports</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🔐</div>
+      <h3>IAM & Security</h3>
+      <p>Identity and Access Management, audit logging, enterprise access controls, compliance enforcement.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">IAM</span>
+        <span class="skill-tag">Audit Logs</span>
+        <span class="skill-tag">Security</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🖥️</div>
+      <h3>Enterprise IT Support</h3>
+      <p>Tier 1 & 2 support, Active Directory, VPN configuration, cloud environments, incident management.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Active Directory</span>
+        <span class="skill-tag">VPN</span>
+        <span class="skill-tag">SLA</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📊</div>
+      <h3>CRM & Reporting</h3>
+      <p>CRM workflow management, dashboards, data reporting, customer case tracking and resolution.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Dashboards</span>
+        <span class="skill-tag">Data Mgmt</span>
+        <span class="skill-tag">Workflows</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎫</div>
+      <h3>Ticketing & Operations</h3>
+      <p>End-to-end ticket lifecycle management, escalation handling, knowledge base maintenance.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">ITSM</span>
+        <span class="skill-tag">Escalation</span>
+        <span class="skill-tag">Ops</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">💻</div>
+      <h3>Development Background</h3>
+      <p>PHP and Java internship experience — helps bridge communication between admin and dev teams.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">PHP</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Logic</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-header reveal">
+    <div class="section-tag">Experience</div>
+    <h2 class="section-title">Where I have worked</h2>
+  </div>
+  <div class="exp-timeline">
+
+    <div class="exp-item reveal">
+      <div class="exp-period">Aug 2025 – Present · 8 months</div>
+      <div class="exp-role">Salesforce Administrator <span class="current-badge">Current</span></div>
+      <div class="exp-company">HCLTech · Hybrid, India</div>
+      <ul class="exp-desc">
+        <li>Administer Salesforce org for enterprise clients — managing users, profiles, roles, permission sets, and security settings</li>
+        <li>Implement and manage IAM within Salesforce — access controls, audit logging, and compliance with enterprise security policies</li>
+        <li>Configure Salesforce objects, fields, page layouts, record types, and validation rules to support business workflows</li>
+        <li>Create and maintain reports and dashboards for operational and management visibility</li>
+        <li>Collaborate with IT and security teams on enterprise access reviews, provisioning, and deprovisioning</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">May 2025 – Jul 2025 · 3 months</div>
+      <div class="exp-role">Senior Analyst</div>
+      <div class="exp-company">HCLTech · Hybrid, India</div>
+      <ul class="exp-desc">
+        <li>Supported enterprise IT and Salesforce operations prior to formal admin role</li>
+        <li>Worked with Salesforce, Active Directory, and enterprise applications across client environments</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">May 2023 – Mar 2025 · 1 yr 11 mos</div>
+      <div class="exp-role">IT Analyst</div>
+      <div class="exp-company">Owens & Minor · On-site, Pune</div>
+      <ul class="exp-desc">
+        <li>Provided Tier 1 and Tier 2 IT support — resolving hardware, software, network, and application issues within SLA</li>
+        <li>Managed user accounts in Active Directory — provisioning, deprovisioning, password management, IAM, and group policy</li>
+        <li>Configured and supported VPN solutions for the remote enterprise workforce</li>
+        <li>Maintained documentation and knowledge base for the IT support team</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">Sep 2020 – Feb 2021 · 6 months</div>
+      <div class="exp-role">PHP Trainee</div>
+      <div class="exp-company">Heptarise IT Solution · Raipur</div>
+      <ul class="exp-desc">
+        <li>Developed and maintained PHP-based web applications during apprenticeship</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-period">Oct 2019 – Mar 2020 · 6 months</div>
+      <div class="exp-role">Junior Java Developer</div>
+      <div class="exp-company">SGMS LLP · Internship, Pune</div>
+      <ul class="exp-desc">
+        <li>Built Java-based applications and developed foundational software engineering skills</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATION -->
+<section style="background: var(--paper);">
+  <div class="cert-card reveal">
+    <div class="cert-icon">🏆</div>
+    <div class="cert-content">
+      <h3>Salesforce Administrator — ADM-201</h3>
+      <p>Currently pursuing the Salesforce Certified Administrator certification via Trailhead. Combined with 8+ months of live Salesforce Admin experience at HCLTech, this certification will formalize skills I already use every day in production.</p>
+      <div class="cert-progress-wrap">
+        <div class="cert-progress-bar"></div>
+      </div>
+      <div class="cert-progress-label">In Progress — Trailhead · Target: 8 weeks</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Open to Bangalore Roles</h2>
+  </div>
+  <p class="contact-sub reveal">
+    Looking for a Salesforce Admin, CRM Admin, or Junior Salesforce Consultant role in Bangalore.<br>
+    General shift only. Available to join immediately on relocation.
+  </p>
+  <div class="contact-links reveal">
+    <a href="https://www.linkedin.com/in/himanshusinha03" target="_blank" class="contact-link">
+      🔗 LinkedIn Profile
+    </a>
+    <a href="hsinha325@gmail.com" class="contact-link">
+      ✉️ Email Me
+    </a>
+    <a href="https://trailblazer.salesforce.com" target="_blank" class="contact-link">
+      ☁️ Trailhead Profile
+    </a>
+  </div>
+</section>
+
+<footer>
+  Built by Himanshu Sinha &middot; Salesforce Administrator &middot; Bangalore 2026
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
